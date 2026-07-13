@@ -52,7 +52,7 @@
 
         <div data-aos="fade-up" data-aos-delay="500" class="flex flex-col sm:flex-row gap-4">
             <a href="#download" id="hero-dl-btn" class="bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-bold text-lg px-8 py-4 rounded-2xl shadow-xl hover:shadow-cyan-500/20 transition transform hover:-translate-y-1">
-                🚀 Ücretsiz APK İndir (<span class="current-version">v1.4.0</span>)
+                🚀 Ücretsiz APK İndir (<span class="current-version">Sürüm Yükleniyor...</span>)
             </a>
             <a href="#features" class="glass text-white font-semibold text-lg px-8 py-4 rounded-2xl hover:bg-white/5 transition">
                 Keşfetmeyi Başlat
@@ -126,7 +126,7 @@
             </p>
             <div data-aos="fade-up" data-aos-delay="400">
                 <button onclick="indirSimulasyon()" class="bg-gradient-to-r from-green-400 to-cyan-500 hover:from-green-300 hover:to-cyan-400 text-slate-950 font-black text-xl px-12 py-5 rounded-2xl shadow-xl shadow-green-500/10 transition transform hover:scale-105 active:scale-95">
-                    📥 .APK Dosyasını İndir (<span id="dl-btn-text" class="current-version">v1.4.0</span>)
+                    📥 .APK Dosyasını İndir (<span id="dl-btn-text" class="current-version">Yükleniyor...</span>)
                 </button>
             </div>
             <div id="indir-mesaj" class="hidden mt-6 text-green-400 font-semibold animate-pulse">
@@ -151,7 +151,7 @@
 
             <div id="dashboard-section" class="hidden">
                 <h3 class="text-2xl font-bold mb-2 text-center text-green-400">⚙️ Sürüm Güncelleme Paneli</h3>
-                <p class="text-xs text-gray-400 text-center mb-6">Buradan landing page üzerindeki apk bilgilerini güncelleyebilirsiniz.</p>
+                <p class="text-xs text-gray-400 text-center mb-6">Sürüm ve indirme linki bilgilerini anlık olarak buluta gönderin.</p>
                 
                 <div class="mb-4">
                     <label class="block text-sm font-semibold mb-1 text-gray-300">Yeni Versiyon Sürümü</label>
@@ -164,15 +164,12 @@
                 </div>
 
                 <div class="mb-6">
-                    <label class="block text-sm font-semibold mb-2 text-gray-300">Güncel .APK Dosyasını Yükle</label>
-                    <div id="drop-zone" class="border-2 border-dashed border-white/20 hover:border-green-500/50 rounded-2xl p-6 text-center cursor-pointer transition bg-slate-950/40">
-                        <p class="text-sm text-gray-400" id="file-status">APK dosyasını sürükle bırak veya tıkla</p>
-                        <input type="file" id="apk-file-input" class="hidden" accept=".apk">
-                    </div>
+                    <label class="block text-sm font-semibold mb-1 text-gray-300">APK İndirme Linki (Direct .apk URL veya Sürücü Linki)</label>
+                    <input type="text" id="download-url" class="w-full bg-slate-900/60 border border-white/10 rounded-xl px-4 py-2 text-white focus:outline-none focus:border-green-500 transition" placeholder="https://github.com/...">
                 </div>
 
                 <button onclick="updateApplication()" class="w-full bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-400 hover:to-emerald-500 font-bold py-3 rounded-xl transition shadow-lg text-slate-950">Değişiklikleri Yayınla 🚀</button>
-                <div id="update-success" class="text-green-400 text-sm mt-3 text-center hidden">✓ Sürüm bilgileri başarıyla güncellendi!</div>
+                <div id="update-success" class="text-green-400 text-sm mt-3 text-center hidden">✓ Bulut veritabanı başarıyla güncellendi!</div>
             </div>
         </div>
     </div>
@@ -182,16 +179,36 @@
     </footer>
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+
     <script>
         AOS.init({ duration: 800, once: false });
+	
+	const firebaseConfig = {
+ 	 apiKey: "AIzaSyBc5zXTLCHjCt0IvG4AtcLqYrw2zIOFG7E",
+	  authDomain: "ai-hand-tracker.firebaseapp.com",
+ 	 databaseURL: "https://ai-hand-tracker-default-rtdb.europe-west1.firebasedatabase.app",
+ 	 projectId: "ai-hand-tracker",
+	  storageBucket: "ai-hand-tracker.firebasestorage.app",
+ 	 messagingSenderId: "477927957034",
+	  appId: "1:477927957034:web:e26622fbf023f51c5f9953",
+ 	 measurementId: "G-4WZHDX8TJH"
+	};
+	
+        // Firebase Başlatılıyor
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
 
-        // Yerel Bellekte Sürüm Takibi
+        // Varsayılan Veri Yapısı (Bulutta veri yoksa kullanılacak)
         let appConfig = {
-            version: localStorage.getItem('app_version') || 'v1.4.0',
-            size: localStorage.getItem('app_size') || '14.2 MB',
-            apkName: localStorage.getItem('app_apk_name') || ''
+            version: 'v1.4.0',
+            size: '14.2 MB',
+            url: '#'
         };
 
+        // Sitedeki Alanları Güncelleyen Yardımcı Fonksiyon
         function refreshUI() {
             document.querySelectorAll('.current-version').forEach(el => el.innerText = appConfig.version);
             const dlBtn = document.querySelector('#download button');
@@ -200,12 +217,22 @@
             }
             document.getElementById('new-version').value = appConfig.version;
             document.getElementById('file-size').value = appConfig.size;
-            if(appConfig.apkName) {
-                document.getElementById('file-status').innerText = `Seçili: ${appConfig.apkName} ✓`;
-            }
+            document.getElementById('download-url').value = appConfig.url;
         }
 
-        window.onload = refreshUI;
+        // --- ZİYARETÇİ EKRANI: BULUTTAN ANLIK VERİ OKUMA ---
+        // Bu dinleyici sayesinde veritabanındaki değer değiştiği an, sayfayı yenilemeye gerek kalmadan tüm kullanıcıların ekranı güncellenir.
+        database.ref('app_config').on('value', (snapshot) => {
+            const data = snapshot.val();
+            if (data) {
+                appConfig = data;
+                refreshUI();
+            } else {
+                // Eğer bulutta veri yoksa varsayılanı yazalım
+                database.ref('app_config').set(appConfig);
+                refreshUI();
+            }
+        });
 
         // Modal Açma/Kapama Fonksiyonları
         function openAdminModal() {
@@ -225,7 +252,7 @@
             setTimeout(() => modal.classList.add('hidden'), 300);
         }
 
-        // Şifre Doğrulama
+        // Şifre Doğrulama (230520)
         function checkAdminPassword() {
             const inputPass = document.getElementById('admin-password').value;
             if(inputPass === "230520") {
@@ -236,87 +263,42 @@
             }
         }
 
-        // APK Sürükle Bırak / Seçim Alanı Dinleyicileri
-        const dropZone = document.getElementById('drop-zone');
-        const fileInput = document.getElementById('apk-file-input');
-
-        dropZone.addEventListener('click', () => fileInput.click());
-
-        fileInput.addEventListener('change', (e) => {
-            if(e.target.files.length > 0) {
-                handleSelectedFile(e.target.files[0]);
-            }
-        });
-
-        dropZone.addEventListener('dragover', (e) => {
-            e.preventDefault();
-            dropZone.classList.add('border-green-500');
-        });
-
-        dropZone.addEventListener('dragleave', () => {
-            dropZone.classList.remove('border-green-500');
-        });
-
-        dropZone.addEventListener('drop', (e) => {
-            e.preventDefault();
-            dropZone.classList.remove('border-green-500');
-            if(e.dataTransfer.files.length > 0) {
-                handleSelectedFile(e.dataTransfer.files[0]);
-            }
-        });
-
-        function handleSelectedFile(file) {
-            if(!file.name.endsWith('.apk')) {
-                alert('Lütfen sadece .apk uzantılı uygulama dosyası seçin!');
-                return;
-            }
-            appConfig.apkName = file.name;
-            // Dosya boyutunu MB cinsine çevir
-            const sizeInMB = (file.size / (1024 * 1024)).toFixed(1) + " MB";
-            document.getElementById('file-size').value = sizeInMB;
-            document.getElementById('file-status').innerText = `Hazır: ${file.name} ✓`;
-        }
-
-        // Verileri Güncelleme ve Dağıtma Fonksiyonu
+        // --- ADMIN GÜNCELLEME: BULUTA VERİ YAZMA ---
         function updateApplication() {
-            appConfig.version = document.getElementById('new-version').value;
-            appConfig.size = document.getElementById('file-size').value;
+            const yeniVersiyon = document.getElementById('new-version').value;
+            const yeniBoyut = document.getElementById('file-size').value;
+            const yeniUrl = document.getElementById('download-url').value;
 
-            localStorage.setItem('app_version', appConfig.version);
-            localStorage.setItem('app_size', appConfig.size);
-            localStorage.setItem('app_apk_name', appConfig.apkName);
+            const guncelVeri = {
+                version: yeniVersiyon,
+                size: yeniBoyut,
+                url: yeniUrl
+            };
 
-            // [API / SERVER ENTEGRASYON ALANI]
-            // Burası backend ile veritabanını bağlayıp tüm ziyaretçilerin ekranını anlık güncelleyecek kısımdır.
-            guncellemeyiSunucuyaGonder(appConfig);
-
-            refreshUI();
-
-            const successMsg = document.getElementById('update-success');
-            successMsg.classList.remove('hidden');
-            setTimeout(() => {
-                closeAdminModal();
-            }, 1500);
-        }
-
-        function guncellemeyiSunucuyaGonder(data) {
-            console.log("Veritabanı API'sine gönderilen veriler: ", data);
-            // Projeyi Firebase veya başka bir sunucuya bağladığında şu fetch komutu aktif olacak:
-            /*
-            fetch('https://api.projeniz.com/update', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(data)
-            }).then(res => console.log('Sunucu güncellendi!'));
-            */
+            // Firebase'e verileri gönderiyoruz
+            database.ref('app_config').set(guncelVeri)
+                .then(() => {
+                    const successMsg = document.getElementById('update-success');
+                    successMsg.classList.remove('hidden');
+                    setTimeout(() => {
+                        closeAdminModal();
+                    }, 1500);
+                })
+                .catch((error) => {
+                    alert("Buluta veri yazılırken bir hata oluştu: " + error.message);
+                });
         }
 
         function indirSimulasyon() {
+            if (!appConfig.url || appConfig.url === '#') {
+                alert("Henüz geçerli bir APK indirme linki eklenmemiş!");
+                return;
+            }
             const mesaj = document.getElementById('indir-mesaj');
             mesaj.classList.remove('hidden');
             setTimeout(() => {
                 mesaj.classList.add('hidden');
-                alert(`AI Hand Tracker ${appConfig.version} (${appConfig.size}) sürümü başarıyla indiriliyor...`);
+                window.location.href = appConfig.url; // Kullanıcıyı doğrudan girilen indirme URL'sine yönlendirir
             }, 1200);
         }
     </script>
