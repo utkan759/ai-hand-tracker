@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Hand Tracker - Yönetim Paneli ve Tanıtım</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #311042 100%);
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+    </style>
+</head>
+<body class="gradient-bg text-gray-100 min-h-screen overflow-x-hidden">
+
+    <nav class="fixed top-0 left-0 w-full z-50 glass py-4 px-6 md:px-12 flex justify-between items-center">
+        <div class="text-xl font-bold tracking-wider bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
+            AI.HANDTRACK
+        </div>
+        <div class="flex gap-6 items-center">
+            <a href="#features" class="hover:text-cyan-400 transition text-sm md:text-base">Özellikler</a>
+            <a href="#how-it-works" class="hover:text-cyan-400 transition text-sm md:text-base hidden md:inline">Nasıl Çalışır?</a>
+            <button onclick="openAdminModal()" class="text-gray-400 hover:text-white transition text-sm md:text-base">🔐 Admin</button>
+            <a href="#download" class="bg-gradient-to-r from-cyan-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 text-white font-semibold px-4 py-2 rounded-full shadow-lg transition transform hover:scale-105 text-sm">
+                Hemen İndir
+            </a>
+        </div>
+    </nav>
+
+    <section class="relative min-h-screen flex flex-col justify-center items-center text-center px-4 pt-20 overflow-hidden">
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-cyan-500/20 rounded-full blur-[120px] animate-pulse"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/20 rounded-full blur-[120px] animate-pulse delay-700"></div>
+
+        <h1 data-aos="zoom-out" data-aos-duration="1200" class="text-4xl md:text-7xl font-extrabold tracking-tight mb-6">
+            Elinizle <br class="md:hidden"> <span class="bg-gradient-to-r from-cyan-400 via-teal-300 to-purple-500 bg-clip-text text-transparent">Ekrana Dokunmadan</span><br>Dünyayı Yönetin
+        </h1>
+        
+        <p data-aos="fade-up" data-aos-delay="300" class="text-gray-400 text-lg md:text-xl max-w-2xl mb-10 leading-relaxed">
+            Gelişmiş MediaPipe yapay zeka motoru sayesinde telefonunuzun kamerasını bir fareye dönüştürün. Havada elinizi sallayarak Reels kaydırın, havada yumruk yaparak resim çizin!
+        </p>
+
+        <div data-aos="fade-up" data-aos-delay="500" class="flex flex-col sm:flex-row gap-4">
+            <a href="#download" id="hero-dl-btn" class="bg-gradient-to-r from-cyan-500 to-purple-600 text-white font-bold text-lg px-8 py-4 rounded-2xl shadow-xl hover:shadow-cyan-500/20 transition transform hover:-translate-y-1">
+                🚀 Ücretsiz APK İndir (<span class="current-version">v1.4.0</span>)
+            </a>
+            <a href="#features" class="glass text-white font-semibold text-lg px-8 py-4 rounded-2xl hover:bg-white/5 transition">
+                Keşfetmeyi Başlat
+            </a>
+        </div>
+    </section>
+
+    <section id="features" class="py-24 px-6 md:px-12 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 data-aos="fade-up" class="text-3xl md:text-5xl font-bold mb-4">Uygulamanın Güçlü Yetenekleri</h2>
+            <p class="text-gray-400">Yapay zeka ve donanım optimizasyonunun mükemmel uyumu.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div data-aos="fade-right" data-aos-delay="200" class="glass p-8 rounded-3xl transition hover:border-cyan-500/50 group">
+                <div class="w-14 h-14 bg-cyan-500/10 rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition">🖱️</div>
+                <h3 class="text-xl font-bold mb-3 text-cyan-400">Pürüzsüz Fare İmleci</h3>
+                <p class="text-gray-400 leading-relaxed">Geliştirdiğimiz Low-Pass filtreleme algoritması sayesinde el titremeleri sıfırlanır, imleç ekranda yağ gibi kayar.</p>
+            </div>
+
+            <div data-aos="fade-up" data-aos-delay="400" class="glass p-8 rounded-3xl transition hover:border-purple-500/50 group">
+                <div class="w-14 h-14 bg-purple-500/10 rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition">🎨</div>
+                <h3 class="text-xl font-bold mb-3 text-purple-400">Temassız Çizim Odası</h3>
+                <p class="text-gray-400 leading-relaxed">İşaret parmağınızla hedef alın, elinizi kapattığınızda vektörel kesintisiz çizgilerle havada resim yapmanın tadını çıkarın.</p>
+            </div>
+
+            <div data-aos="fade-left" data-aos-delay="600" class="glass p-8 rounded-3xl transition hover:border-teal-500/50 group">
+                <div class="w-14 h-14 bg-teal-500/10 rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition">⚡</div>
+                <h3 class="text-xl font-bold mb-3 text-teal-400">Hafıza Dostu & Akıcı</h3>
+                <p class="text-gray-400 leading-relaxed">Yeniden kullanılabilir bellek (Reusable Bitmap) mimarisiyle telefonunuz asla ısınmaz, donma ve takılma yapmaz.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="how-it-works" class="py-24 bg-black/30 px-6 md:px-12">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 data-aos="fade-up" class="text-3xl md:text-5xl font-bold mb-4">Sadece 3 Adımda Başlatın</h2>
+            </div>
+            <div class="space-y-12">
+                <div data-aos="fade-left" class="flex flex-col md:flex-row items-center gap-6 glass p-6 rounded-2xl">
+                    <div class="text-4xl font-extrabold bg-cyan-500 text-slate-900 w-12 h-12 rounded-xl flex items-center justify-center shrink-0">1</div>
+                    <div>
+                        <h4 class="text-lg font-bold mb-1">Erişilebilirlik İznini Verin</h4>
+                        <p class="text-gray-400">Uygulamanın sizin yerinize sisteme dokunabilmesi ve Reels/ Shorts videolarını kaydırabilmesi için gerekli servis iznini aktifleştirin.</p>
+                    </div>
+                </div>
+                <div data-aos="fade-right" class="flex flex-col md:flex-row items-center gap-6 glass p-6 rounded-2xl">
+                    <div class="text-4xl font-extrabold bg-purple-500 text-slate-900 w-12 h-12 rounded-xl flex items-center justify-center shrink-0">2</div>
+                    <div>
+                        <h4 class="text-lg font-bold mb-1">Hassasiyetini ve Bekleme Süreni Ayarla</h4>
+                        <p class="text-gray-400">Arayüzde bulunan modern kaydırıcılar (sliders) ile kendi el hareket hızına en uygun kalibrasyonu saniyeler içinde yap.</p>
+                    </div>
+                </div>
+                <div data-aos="fade-left" class="flex flex-col md:flex-row items-center gap-6 glass p-6 rounded-2xl">
+                    <div class="text-4xl font-extrabold bg-teal-500 text-slate-900 w-12 h-12 rounded-xl flex items-center justify-center shrink-0">3</div>
+                    <div>
+                        <h4 class="text-lg font-bold mb-1">Arka Plana Al ve Keyfini Çıkar</h4>
+                        <p class="text-gray-400">Sistem sürücüsünü açtıktan sonra uygulamayı kapatıp Instagram, TikTok veya YouTube'a girerek kameraya el salla!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="download" class="py-32 px-4 text-center relative overflow-hidden">
+        <div class="relative z-10 max-w-3xl mx-auto glass p-12 md:p-20 rounded-[40px] border-white/10 shadow-2xl">
+            <h2 data-aos="zoom-in" class="text-3xl md:text-6xl font-black mb-6">Geleceğin Kontrolünü<br>Cebine İndir</h2>
+            <p data-aos="fade-up" data-aos-delay="200" class="text-gray-400 text-lg mb-10 max-w-xl mx-auto">
+                Android Kotlin mimarisi ve Google MediaPipe yapay zeka gücüyle kodlanmış en güncel stabil sürümü hemen ücretsiz yükleyin.
+            </p>
+            <div data-aos="fade-up" data-aos-delay="400">
+                <button onclick="indirSimulasyon()" class="bg-gradient-to-r from-green-400 to-cyan-500 hover:from-green-300 hover:to-cyan-400 text-slate-950 font-black text-xl px-12 py-5 rounded-2xl shadow-xl shadow-green-500/10 transition transform hover:scale-105 active:scale-95">
+                    📥 .APK Dosyasını İndir (<span id="dl-btn-text" class="current-version">v1.4.0</span>)
+                </button>
+            </div>
+            <div id="indir-mesaj" class="hidden mt-6 text-green-400 font-semibold animate-pulse">
+                Modüller doğrulandı, indirme başlatılıyor... 🚀
+            </div>
+        </div>
+    </section>
+
+    <div id="admin-modal" class="fixed inset-0 bg-black/80 z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-300 px-4">
+        <div class="glass max-w-md w-full p-8 rounded-3xl relative border border-white/20 shadow-2xl">
+            <button onclick="closeAdminModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-xl">&times;</button>
+            
+            <div id="login-section">
+                <h3 class="text-2xl font-bold mb-6 text-center text-cyan-400">Yönetici Girişi</h3>
+                <div class="mb-4">
+                    <label class="block text-sm font-semibold mb-2 text-gray-300">Yönetici Parolası</label>
+                    <input type="password" id="admin-password" class="w-full bg-slate-900/60 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-cyan-500 transition" placeholder="••••••">
+                </div>
+                <button onclick="checkAdminPassword()" class="w-full bg-gradient-to-r from-cyan-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 font-bold py-3 rounded-xl transition shadow-lg">Giriş Yap</button>
+                <p id="login-error" class="text-red-400 text-sm mt-3 text-center hidden">❌ Hatalı Parola!</p>
+            </div>
+
+            <div id="dashboard-section" class="hidden">
+                <h3 class="text-2xl font-bold mb-2 text-center text-green-400">⚙️ Sürüm Güncelleme Paneli</h3>
+                <p class="text-xs text-gray-400 text-center mb-6">Buradan landing page üzerindeki apk bilgilerini güncelleyebilirsiniz.</p>
+                
+                <div class="mb-4">
+                    <label class="block text-sm font-semibold mb-1 text-gray-300">Yeni Versiyon Sürümü</label>
+                    <input type="text" id="new-version" class="w-full bg-slate-900/60 border border-white/10 rounded-xl px-4 py-2 text-white focus:outline-none focus:border-green-500 transition" value="v1.4.0">
+                </div>
+
+                <div class="mb-4">
+                    <label class="block text-sm font-semibold mb-1 text-gray-300">Dosya Boyutu (MB)</label>
+                    <input type="text" id="file-size" class="w-full bg-slate-900/60 border border-white/10 rounded-xl px-4 py-2 text-white focus:outline-none focus:border-green-500 transition" value="14.2 MB">
+                </div>
+
+                <div class="mb-6">
+                    <label class="block text-sm font-semibold mb-2 text-gray-300">Güncel .APK Dosyasını Yükle</label>
+                    <div id="drop-zone" class="border-2 border-dashed border-white/20 hover:border-green-500/50 rounded-2xl p-6 text-center cursor-pointer transition bg-slate-950/40">
+                        <p class="text-sm text-gray-400" id="file-status">APK dosyasını sürükle bırak veya tıkla</p>
+                        <input type="file" id="apk-file-input" class="hidden" accept=".apk">
+                    </div>
+                </div>
+
+                <button onclick="updateApplication()" class="w-full bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-400 hover:to-emerald-500 font-bold py-3 rounded-xl transition shadow-lg text-slate-950">Değişiklikleri Yayınla 🚀</button>
+                <div id="update-success" class="text-green-400 text-sm mt-3 text-center hidden">✓ Sürüm bilgileri başarıyla güncellendi!</div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="py-8 text-center text-sm text-gray-600 border-t border-white/5">
+        <p>© 2026 AI Hand Tracker Project. Tüm hakları saklıdır.</p>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: false });
+
+        // Yerel Bellekte Sürüm Takibi
+        let appConfig = {
+            version: localStorage.getItem('app_version') || 'v1.4.0',
+            size: localStorage.getItem('app_size') || '14.2 MB',
+            apkName: localStorage.getItem('app_apk_name') || ''
+        };
+
+        function refreshUI() {
+            document.querySelectorAll('.current-version').forEach(el => el.innerText = appConfig.version);
+            const dlBtn = document.querySelector('#download button');
+            if(dlBtn) {
+                dlBtn.innerHTML = `📥 .APK Dosyasını İndir (${appConfig.size})`;
+            }
+            document.getElementById('new-version').value = appConfig.version;
+            document.getElementById('file-size').value = appConfig.size;
+            if(appConfig.apkName) {
+                document.getElementById('file-status').innerText = `Seçili: ${appConfig.apkName} ✓`;
+            }
+        }
+
+        window.onload = refreshUI;
+
+        // Modal Açma/Kapama Fonksiyonları
+        function openAdminModal() {
+            const modal = document.getElementById('admin-modal');
+            modal.classList.remove('hidden');
+            setTimeout(() => modal.classList.add('opacity-100'), 10);
+            document.getElementById('login-section').classList.remove('hidden');
+            document.getElementById('dashboard-section').classList.add('hidden');
+            document.getElementById('admin-password').value = '';
+            document.getElementById('login-error').classList.add('hidden');
+            document.getElementById('update-success').classList.add('hidden');
+        }
+
+        function closeAdminModal() {
+            const modal = document.getElementById('admin-modal');
+            modal.classList.remove('opacity-100');
+            setTimeout(() => modal.classList.add('hidden'), 300);
+        }
+
+        // Şifre Doğrulama
+        function checkAdminPassword() {
+            const inputPass = document.getElementById('admin-password').value;
+            if(inputPass === "230520") {
+                document.getElementById('login-section').classList.add('hidden');
+                document.getElementById('dashboard-section').classList.remove('hidden');
+            } else {
+                document.getElementById('login-error').classList.remove('hidden');
+            }
+        }
+
+        // APK Sürükle Bırak / Seçim Alanı Dinleyicileri
+        const dropZone = document.getElementById('drop-zone');
+        const fileInput = document.getElementById('apk-file-input');
+
+        dropZone.addEventListener('click', () => fileInput.click());
+
+        fileInput.addEventListener('change', (e) => {
+            if(e.target.files.length > 0) {
+                handleSelectedFile(e.target.files[0]);
+            }
+        });
+
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('border-green-500');
+        });
+
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('border-green-500');
+        });
+
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('border-green-500');
+            if(e.dataTransfer.files.length > 0) {
+                handleSelectedFile(e.dataTransfer.files[0]);
+            }
+        });
+
+        function handleSelectedFile(file) {
+            if(!file.name.endsWith('.apk')) {
+                alert('Lütfen sadece .apk uzantılı uygulama dosyası seçin!');
+                return;
+            }
+            appConfig.apkName = file.name;
+            // Dosya boyutunu MB cinsine çevir
+            const sizeInMB = (file.size / (1024 * 1024)).toFixed(1) + " MB";
+            document.getElementById('file-size').value = sizeInMB;
+            document.getElementById('file-status').innerText = `Hazır: ${file.name} ✓`;
+        }
+
+        // Verileri Güncelleme ve Dağıtma Fonksiyonu
+        function updateApplication() {
+            appConfig.version = document.getElementById('new-version').value;
+            appConfig.size = document.getElementById('file-size').value;
+
+            localStorage.setItem('app_version', appConfig.version);
+            localStorage.setItem('app_size', appConfig.size);
+            localStorage.setItem('app_apk_name', appConfig.apkName);
+
+            // [API / SERVER ENTEGRASYON ALANI]
+            // Burası backend ile veritabanını bağlayıp tüm ziyaretçilerin ekranını anlık güncelleyecek kısımdır.
+            guncellemeyiSunucuyaGonder(appConfig);
+
+            refreshUI();
+
+            const successMsg = document.getElementById('update-success');
+            successMsg.classList.remove('hidden');
+            setTimeout(() => {
+                closeAdminModal();
+            }, 1500);
+        }
+
+        function guncellemeyiSunucuyaGonder(data) {
+            console.log("Veritabanı API'sine gönderilen veriler: ", data);
+            // Projeyi Firebase veya başka bir sunucuya bağladığında şu fetch komutu aktif olacak:
+            /*
+            fetch('https://api.projeniz.com/update', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            }).then(res => console.log('Sunucu güncellendi!'));
+            */
+        }
+
+        function indirSimulasyon() {
+            const mesaj = document.getElementById('indir-mesaj');
+            mesaj.classList.remove('hidden');
+            setTimeout(() => {
+                mesaj.classList.add('hidden');
+                alert(`AI Hand Tracker ${appConfig.version} (${appConfig.size}) sürümü başarıyla indiriliyor...`);
+            }, 1200);
+        }
+    </script>
+</body>
+</html>
