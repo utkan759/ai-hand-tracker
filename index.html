@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Hand Tracker - Yönetim Paneli ve Tanıtım</title>
+    <title>AI Hava Tuvali & Mouse - Yönetim Paneli ve Tanıtım</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
@@ -26,7 +26,7 @@
 
     <nav class="fixed top-0 left-0 w-full z-50 glass py-4 px-6 md:px-12 flex justify-between items-center">
         <div class="text-xl font-bold tracking-wider bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
-            AI.HANDTRACK
+            AI.AIR-CANVAS
         </div>
         <div class="flex gap-6 items-center">
             <a href="#features" class="hover:text-cyan-400 transition text-sm md:text-base">Özellikler</a>
@@ -43,11 +43,11 @@
         <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/20 rounded-full blur-[120px] animate-pulse delay-700"></div>
 
         <h1 data-aos="zoom-out" data-aos-duration="1200" class="text-4xl md:text-7xl font-extrabold tracking-tight mb-6">
-            Elinizle <br class="md:hidden"> <span class="bg-gradient-to-r from-cyan-400 via-teal-300 to-purple-500 bg-clip-text text-transparent">Ekrana Dokunmadan</span><br>Dünyayı Yönetin
+            Elinizle <br class="md:hidden"> <span class="bg-gradient-to-r from-cyan-400 via-teal-300 to-purple-500 bg-clip-text text-transparent">Ekrana Dokunmadan</span><br>Telefonunuzu Yönetin
         </h1>
         
         <p data-aos="fade-up" data-aos-delay="300" class="text-gray-400 text-lg md:text-xl max-w-2xl mb-10 leading-relaxed">
-            Gelişmiş MediaPipe yapay zeka motoru sayesinde telefonunuzun kamerasını bir fareye dönüştürün. Havada elinizi sallayarak Reels kaydırın, havada yumruk yaparak resim çizin!
+            Google MediaPipe yapay zeka motoru ve Android Kotlin mimarisiyle geliştirildi. Ön kameranızı temassız bir fareye dönüştürün; sadece parmağınızı havada oynatarak imleci kaydırın veya yumruk yaparak ekrana dokunun!
         </p>
 
         <div data-aos="fade-up" data-aos-delay="500" class="flex flex-col sm:flex-row gap-4">
@@ -55,7 +55,7 @@
                 🚀 Ücretsiz APK İndir (<span class="current-version">Sürüm Yükleniyor...</span>)
             </a>
             <a href="#features" class="glass text-white font-semibold text-lg px-8 py-4 rounded-2xl hover:bg-white/5 transition">
-                Keşfetmeyi Başlat
+                Teknolojiyi Keşfet
             </a>
         </div>
     </section>
@@ -63,26 +63,44 @@
     <section id="features" class="py-24 px-6 md:px-12 max-w-7xl mx-auto">
         <div class="text-center mb-16">
             <h2 data-aos="fade-up" class="text-3xl md:text-5xl font-bold mb-4">Uygulamanın Güçlü Yetenekleri</h2>
-            <p class="text-gray-400">Yapay zeka ve donanım optimizasyonunun mükemmel uyumu.</p>
+            <p class="text-gray-400">Yapay zeka, gelişmiş donanım optimizasyonu ve pürüzsüz el takibi algoritması.</p>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div data-aos="fade-right" data-aos-delay="200" class="glass p-8 rounded-3xl transition hover:border-cyan-500/50 group">
                 <div class="w-14 h-14 bg-cyan-500/10 rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition">🖱️</div>
-                <h3 class="text-xl font-bold mb-3 text-cyan-400">Pürüzsüz Fare İmleci</h3>
-                <p class="text-gray-400 leading-relaxed">Geliştirdiğimiz Low-Pass filtreleme algoritması sayesinde el titremeleri sıfırlanır, imleç ekranda yağ gibi kayar.</p>
+                <h3 class="text-xl font-bold mb-3 text-cyan-400">İşaret Parmağı ile İmleç</h3>
+                <p class="text-gray-400 leading-relaxed">Sadece işaret parmağınız açıkken fare serbestçe ekranda gezinir (sol tık boşta). Gelişmiş sönümleme algoritması el titremelerini tamamen sıfırlar.</p>
             </div>
 
             <div data-aos="fade-up" data-aos-delay="400" class="glass p-8 rounded-3xl transition hover:border-purple-500/50 group">
-                <div class="w-14 h-14 bg-purple-500/10 rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition">🎨</div>
-                <h3 class="text-xl font-bold mb-3 text-purple-400">Temassız Çizim Odası</h3>
-                <p class="text-gray-400 leading-relaxed">İşaret parmağınızla hedef alın, elinizi kapattığınızda vektörel kesintisiz çizgilerle havada resim yapmanın tadını çıkarın.</p>
+                <div class="w-14 h-14 bg-purple-500/10 rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition">✊</div>
+                <h3 class="text-xl font-bold mb-3 text-purple-400">Yumruk Yaparak Çizim</h3>
+                <p class="text-gray-400 leading-relaxed">Elinizi yumruk yaptığınızda sistem otomatik olarak sol tıkı basılı (aktif) konuma getirir. Böylece ekranda veya tuvalde kesintisiz çizimler yapabilirsiniz.</p>
             </div>
 
             <div data-aos="fade-left" data-aos-delay="600" class="glass p-8 rounded-3xl transition hover:border-teal-500/50 group">
-                <div class="w-14 h-14 bg-teal-500/10 rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition">⚡</div>
-                <h3 class="text-xl font-bold mb-3 text-teal-400">Hafıza Dostu & Akıcı</h3>
-                <p class="text-gray-400 leading-relaxed">Yeniden kullanılabilir bellek (Reusable Bitmap) mimarisiyle telefonunuz asla ısınmaz, donma ve takılma yapmaz.</p>
+                <div class="w-14 h-14 bg-teal-500/10 rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition">🖊️</div>
+                <h3 class="text-xl font-bold mb-3 text-teal-400">Özel Çizim Odası (Kalem)</h3>
+                <p class="text-gray-400 leading-relaxed">Arayüzdeki Kalem ikonuna bastığınızda açılan tam ekran siyah/beyaz tuvalde özgürce çizim yapın. Çizim esnasında arka plandaki kaydırma hareketleri dondurulur.</p>
+            </div>
+
+            <div data-aos="fade-right" data-aos-delay="200" class="glass p-8 rounded-3xl transition hover:border-cyan-500/50 group">
+                <div class="w-14 h-14 bg-cyan-500/10 rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition">🔄</div>
+                <h3 class="text-xl font-bold mb-3 text-cyan-400">90° Sensör ve Aks Çözümü</h3>
+                <p class="text-gray-400 leading-relaxed">Kameranın yan dönmesinden veya ayna simetrisinden kaynaklanan yön kayması (X-Y aksının ters çalışması) matematiksel olarak tamamen çözülmüştür.</p>
+            </div>
+
+            <div data-aos="fade-up" data-aos-delay="400" class="glass p-8 rounded-3xl transition hover:border-purple-500/50 group">
+                <div class="w-14 h-14 bg-purple-500/10 rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition">⚡</div>
+                <h3 class="text-xl font-bold mb-3 text-purple-400">Hava Komutları & Kaydırma</h3>
+                <p class="text-gray-400 leading-relaxed">Elinizi yukarı, aşağı, sola veya sağa sallayarak Reels/Shorts videolarını kaydırın, geri dönün veya son uygulamaları temassız şekilde açın.</p>
+            </div>
+
+            <div data-aos="fade-left" data-aos-delay="600" class="glass p-8 rounded-3xl transition hover:border-teal-500/50 group">
+                <div class="w-14 h-14 bg-teal-500/10 rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition">🌓</div>
+                <h3 class="text-xl font-bold mb-3 text-teal-400">Aydınlık & Karanlık Tema</h3>
+                <p class="text-gray-400 leading-relaxed">Uygulamanın göz yormayan Premium Karanlık Teması ile modern ve sade Aydınlık Teması arasında tek tıkla geçiş yapabilirsiniz.</p>
             </div>
         </div>
     </section>
@@ -96,22 +114,22 @@
                 <div data-aos="fade-left" class="flex flex-col md:flex-row items-center gap-6 glass p-6 rounded-2xl">
                     <div class="text-4xl font-extrabold bg-cyan-500 text-slate-900 w-12 h-12 rounded-xl flex items-center justify-center shrink-0">1</div>
                     <div>
-                        <h4 class="text-lg font-bold mb-1">Erişilebilirlik İznini Verin</h4>
-                        <p class="text-gray-400">Uygulamanın sizin yerinize sisteme dokunabilmesi ve Reels/ Shorts videolarını kaydırabilmesi için gerekli servis iznini aktifleştirin.</p>
+                        <h4 class="text-lg font-bold mb-1">Erişilebilirlik İznini (Accessibility) Etkinleştirin</h4>
+                        <p class="text-gray-400">Uygulamanın arka planda çalışırken sizin yerinize sisteme dokunabilmesi, Reels veya Shorts videolarını kaydırabilmesi için gerekli servis iznini açın.</p>
                     </div>
                 </div>
                 <div data-aos="fade-right" class="flex flex-col md:flex-row items-center gap-6 glass p-6 rounded-2xl">
                     <div class="text-4xl font-extrabold bg-purple-500 text-slate-900 w-12 h-12 rounded-xl flex items-center justify-center shrink-0">2</div>
                     <div>
-                        <h4 class="text-lg font-bold mb-1">Hassasiyetini ve Bekleme Süreni Ayarla</h4>
-                        <p class="text-gray-400">Arayüzde bulunan modern kaydırıcılar (sliders) ile kendi el hareket hızına en uygun kalibrasyonu saniyeler içinde yap.</p>
+                        <h4 class="text-lg font-bold mb-1">Hassasiyet Kalibrasyonu Yapın</h4>
+                        <p class="text-gray-400">Gelişmiş arayüz kaydırıcıları (sliders) ile kendi el hareket hızınıza göre X ve Y eksenlerinin duyarlılığını anında özelleştirin.</p>
                     </div>
                 </div>
                 <div data-aos="fade-left" class="flex flex-col md:flex-row items-center gap-6 glass p-6 rounded-2xl">
                     <div class="text-4xl font-extrabold bg-teal-500 text-slate-900 w-12 h-12 rounded-xl flex items-center justify-center shrink-0">3</div>
                     <div>
-                        <h4 class="text-lg font-bold mb-1">Arka Plana Al ve Keyfini Çıkar</h4>
-                        <p class="text-gray-400">Sistem sürücüsünü açtıktan sonra uygulamayı kapatıp Instagram, TikTok veya YouTube'a girerek kameraya el salla!</p>
+                        <h4 class="text-lg font-bold mb-1">Tuvali Açın veya Arka Plana Alın</h4>
+                        <p class="text-gray-400">Kalem simgesiyle tam ekran çizim odasına geçin veya uygulamayı arka plana atıp Instagram, TikTok ya da YouTube'da gezinirken elinizi sallayarak kontrol edin!</p>
                     </div>
                 </div>
             </div>
@@ -122,7 +140,7 @@
         <div class="relative z-10 max-w-3xl mx-auto glass p-12 md:p-20 rounded-[40px] border-white/10 shadow-2xl">
             <h2 data-aos="zoom-in" class="text-3xl md:text-6xl font-black mb-6">Geleceğin Kontrolünü<br>Cebine İndir</h2>
             <p data-aos="fade-up" data-aos-delay="200" class="text-gray-400 text-lg mb-10 max-w-xl mx-auto">
-                Android Kotlin mimarisi ve Google MediaPipe yapay zeka gücüyle kodlanmış en güncel stabil sürümü hemen ücretsiz yükleyin.
+                Android Kotlin mimarisi, Google MediaPipe yapay zeka gücü ve Reusable Bitmap bellek optimizasyonuyla kodlanmış en güncel stabil sürümü hemen ücretsiz yükleyin.
             </p>
             <div data-aos="fade-up" data-aos-delay="400">
                 <button onclick="indirSimulasyon()" class="bg-gradient-to-r from-green-400 to-cyan-500 hover:from-green-300 hover:to-cyan-400 text-slate-950 font-black text-xl px-12 py-5 rounded-2xl shadow-xl shadow-green-500/10 transition transform hover:scale-105 active:scale-95">
@@ -175,7 +193,7 @@
     </div>
 
     <footer class="py-8 text-center text-sm text-gray-600 border-t border-white/5">
-        <p>© 2026 AI Hand Tracker Project. Tüm hakları saklıdır.</p>
+        <p>© 2026 AI Hava Tuvali & Mouse Project. Tüm hakları saklıdır.</p>
     </footer>
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
@@ -186,16 +204,16 @@
     <script>
         AOS.init({ duration: 800, once: false });
 	
-	const firebaseConfig = {
- 	 apiKey: "AIzaSyBc5zXTLCHjCt0IvG4AtcLqYrw2zIOFG7E",
-	  authDomain: "ai-hand-tracker.firebaseapp.com",
- 	 databaseURL: "https://ai-hand-tracker-default-rtdb.europe-west1.firebasedatabase.app",
- 	 projectId: "ai-hand-tracker",
-	  storageBucket: "ai-hand-tracker.firebasestorage.app",
- 	 messagingSenderId: "477927957034",
-	  appId: "1:477927957034:web:e26622fbf023f51c5f9953",
- 	 measurementId: "G-4WZHDX8TJH"
-	};
+        const firebaseConfig = {
+            apiKey: "AIzaSyBc5zXTLCHjCt0IvG4AtcLqYrw2zIOFG7E",
+            authDomain: "ai-hand-tracker.firebaseapp.com",
+            databaseURL: "https://ai-hand-tracker-default-rtdb.europe-west1.firebasedatabase.app",
+            projectId: "ai-hand-tracker",
+            storageBucket: "ai-hand-tracker.firebasestorage.app",
+            messagingSenderId: "477927957034",
+            appId: "1:477927957034:web:e26622fbf023f51c5f9953",
+            measurementId: "G-4WZHDX8TJH"
+        };
 	
         // Firebase Başlatılıyor
         firebase.initializeApp(firebaseConfig);
@@ -203,8 +221,8 @@
 
         // Varsayılan Veri Yapısı (Bulutta veri yoksa kullanılacak)
         let appConfig = {
-            version: 'v1.4.0',
-            size: '14.2 MB',
+            version: 'v1.5.0',
+            size: '18.4 MB',
             url: '#'
         };
 
@@ -221,14 +239,12 @@
         }
 
         // --- ZİYARETÇİ EKRANI: BULUTTAN ANLIK VERİ OKUMA ---
-        // Bu dinleyici sayesinde veritabanındaki değer değiştiği an, sayfayı yenilemeye gerek kalmadan tüm kullanıcıların ekranı güncellenir.
         database.ref('app_config').on('value', (snapshot) => {
             const data = snapshot.val();
             if (data) {
                 appConfig = data;
                 refreshUI();
             } else {
-                // Eğer bulutta veri yoksa varsayılanı yazalım
                 database.ref('app_config').set(appConfig);
                 refreshUI();
             }
