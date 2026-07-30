@@ -31,7 +31,6 @@
         <div class="flex gap-6 items-center">
             <a href="#features" class="hover:text-cyan-400 transition text-sm md:text-base">Özellikler</a>
             <a href="#how-it-works" class="hover:text-cyan-400 transition text-sm md:text-base hidden md:inline">Nasıl Çalışır?</a>
-            <button onclick="openAdminModal()" class="text-gray-400 hover:text-white transition text-sm md:text-base">🔐 Admin</button>
             <a href="#download" class="bg-gradient-to-r from-cyan-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 text-white font-semibold px-4 py-2 rounded-full shadow-lg transition transform hover:scale-105 text-sm">
                 Hemen İndir
             </a>
@@ -153,170 +152,40 @@
         </div>
     </section>
 
-    <div id="admin-modal" class="fixed inset-0 bg-black/80 z-50 flex items-center justify-center hidden opacity-0 transition-opacity duration-300 px-4">
-        <div class="glass max-w-md w-full p-8 rounded-3xl relative border border-white/20 shadow-2xl">
-            <button onclick="closeAdminModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-xl">&times;</button>
-            
-            <div id="login-section">
-                <h3 class="text-2xl font-bold mb-6 text-center text-cyan-400">Yönetici Girişi</h3>
-                <div class="mb-4">
-                    <label class="block text-sm font-semibold mb-2 text-gray-300">Yönetici Parolası</label>
-                    <input type="password" id="admin-password" class="w-full bg-slate-900/60 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-cyan-500 transition" placeholder="••••••">
-                </div>
-                <button onclick="checkAdminPassword()" class="w-full bg-gradient-to-r from-cyan-500 to-purple-600 hover:from-cyan-400 hover:to-purple-500 font-bold py-3 rounded-xl transition shadow-lg">Giriş Yap</button>
-                <p id="login-error" class="text-red-400 text-sm mt-3 text-center hidden">❌ Hatalı Parola!</p>
-            </div>
-
-            <div id="dashboard-section" class="hidden">
-                <h3 class="text-2xl font-bold mb-2 text-center text-green-400">⚙️ Sürüm Güncelleme Paneli</h3>
-                <p class="text-xs text-gray-400 text-center mb-6">Sürüm ve indirme linki bilgilerini anlık olarak buluta gönderin.</p>
-                
-                <div class="mb-4">
-                    <label class="block text-sm font-semibold mb-1 text-gray-300">Yeni Versiyon Sürümü</label>
-                    <input type="text" id="new-version" class="w-full bg-slate-900/60 border border-white/10 rounded-xl px-4 py-2 text-white focus:outline-none focus:border-green-500 transition" value="v1.4.0">
-                </div>
-
-                <div class="mb-4">
-                    <label class="block text-sm font-semibold mb-1 text-gray-300">Dosya Boyutu (MB)</label>
-                    <input type="text" id="file-size" class="w-full bg-slate-900/60 border border-white/10 rounded-xl px-4 py-2 text-white focus:outline-none focus:border-green-500 transition" value="14.2 MB">
-                </div>
-
-                <div class="mb-6">
-                    <label class="block text-sm font-semibold mb-1 text-gray-300">APK İndirme Linki (Direct .apk URL veya Sürücü Linki)</label>
-                    <input type="text" id="download-url" class="w-full bg-slate-900/60 border border-white/10 rounded-xl px-4 py-2 text-white focus:outline-none focus:border-green-500 transition" placeholder="https://github.com/...">
-                </div>
-
-                <button onclick="updateApplication()" class="w-full bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-400 hover:to-emerald-500 font-bold py-3 rounded-xl transition shadow-lg text-slate-950">Değişiklikleri Yayınla 🚀</button>
-                <div id="update-success" class="text-green-400 text-sm mt-3 text-center hidden">✓ Bulut veritabanı başarıyla güncellendi!</div>
-            </div>
-        </div>
-    </div>
-
     <footer class="py-8 text-center text-sm text-gray-600 border-t border-white/5">
         <p>© 2026 AI Hava Tuvali & Mouse Project. Tüm hakları saklıdır.</p>
     </footer>
 
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     
-    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
-
     <script>
         AOS.init({ duration: 800, once: false });
 	
-        const firebaseConfig = {
-            apiKey: "AIzaSyBc5zXTLCHjCt0IvG4AtcLqYrw2zIOFG7E",
-            authDomain: "ai-hand-tracker.firebaseapp.com",
-            databaseURL: "https://ai-hand-tracker-default-rtdb.europe-west1.firebasedatabase.app",
-            projectId: "ai-hand-tracker",
-            storageBucket: "ai-hand-tracker.firebasestorage.app",
-            messagingSenderId: "477927957034",
-            appId: "1:477927957034:web:e26622fbf023f51c5f9953",
-            measurementId: "G-4WZHDX8TJH"
-        };
-	
-        // Firebase Başlatılıyor
-        firebase.initializeApp(firebaseConfig);
-        const database = firebase.database();
-
         // Varsayılan Veri Yapısı (Bulutta veri yoksa kullanılacak)
         let appConfig = {
-            version: 'v1.5.0',
-            size: '18.4 MB',
-            url: '#'
+		    version: 'v1.5.0',
+   			 size: '18.4 MB',
+   			 url: ''
         };
 
-        // Sitedeki Alanları Güncelleyen Yardımcı Fonksiyon
-        function refreshUI() {
-            document.querySelectorAll('.current-version').forEach(el => el.innerText = appConfig.version);
-            const dlBtn = document.querySelector('#download button');
-            if(dlBtn) {
-                dlBtn.innerHTML = `📥 .APK Dosyasını İndir (${appConfig.size})`;
-            }
-            document.getElementById('new-version').value = appConfig.version;
-            document.getElementById('file-size').value = appConfig.size;
-            document.getElementById('download-url').value = appConfig.url;
-        }
+		function refreshUI() {
+		 	   document.querySelectorAll('.current-version').forEach(el => {
+ 	    	   el.innerText = appConfig.version;
+ 			   });
+		}
+		
+		function indirSimulasyon() {
 
-        // --- ZİYARETÇİ EKRANI: BULUTTAN ANLIK VERİ OKUMA ---
-        database.ref('app_config').on('value', (snapshot) => {
-            const data = snapshot.val();
-            if (data) {
-                appConfig = data;
-                refreshUI();
-            } else {
-                database.ref('app_config').set(appConfig);
-                refreshUI();
-            }
-        });
+  		  if (!appConfig.url) {
+    		    alert("APK henüz yüklenmedi.");
+    		    return;
+  		  }
 
-        // Modal Açma/Kapama Fonksiyonları
-        function openAdminModal() {
-            const modal = document.getElementById('admin-modal');
-            modal.classList.remove('hidden');
-            setTimeout(() => modal.classList.add('opacity-100'), 10);
-            document.getElementById('login-section').classList.remove('hidden');
-            document.getElementById('dashboard-section').classList.add('hidden');
-            document.getElementById('admin-password').value = '';
-            document.getElementById('login-error').classList.add('hidden');
-            document.getElementById('update-success').classList.add('hidden');
-        }
+   		 window.open(appConfig.url, "_blank");
 
-        function closeAdminModal() {
-            const modal = document.getElementById('admin-modal');
-            modal.classList.remove('opacity-100');
-            setTimeout(() => modal.classList.add('hidden'), 300);
-        }
+		}
 
-        // Şifre Doğrulama (230520)
-        function checkAdminPassword() {
-            const inputPass = document.getElementById('admin-password').value;
-            if(inputPass === "230520") {
-                document.getElementById('login-section').classList.add('hidden');
-                document.getElementById('dashboard-section').classList.remove('hidden');
-            } else {
-                document.getElementById('login-error').classList.remove('hidden');
-            }
-        }
 
-        // --- ADMIN GÜNCELLEME: BULUTA VERİ YAZMA ---
-        function updateApplication() {
-            const yeniVersiyon = document.getElementById('new-version').value;
-            const yeniBoyut = document.getElementById('file-size').value;
-            const yeniUrl = document.getElementById('download-url').value;
-
-            const guncelVeri = {
-                version: yeniVersiyon,
-                size: yeniBoyut,
-                url: yeniUrl
-            };
-
-            // Firebase'e verileri gönderiyoruz
-            database.ref('app_config').set(guncelVeri)
-                .then(() => {
-                    const successMsg = document.getElementById('update-success');
-                    successMsg.classList.remove('hidden');
-                    setTimeout(() => {
-                        closeAdminModal();
-                    }, 1500);
-                })
-                .catch((error) => {
-                    alert("Buluta veri yazılırken bir hata oluştu: " + error.message);
-                });
-        }
-
-        function indirSimulasyon() {
-            if (!appConfig.url || appConfig.url === '#') {
-                alert("Henüz geçerli bir APK indirme linki eklenmemiş!");
-                return;
-            }
-            const mesaj = document.getElementById('indir-mesaj');
-            mesaj.classList.remove('hidden');
-            setTimeout(() => {
-                mesaj.classList.add('hidden');
-                window.location.href = appConfig.url; // Kullanıcıyı doğrudan girilen indirme URL'sine yönlendirir
-            }, 1200);
-        }
     </script>
 </body>
 </html>
