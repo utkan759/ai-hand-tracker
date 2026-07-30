@@ -167,12 +167,49 @@
    			 size: '18.4 MB',
    			 url: ''
         };
+		async function loadLatestRelease() {
+    try {
+        const response = await fetch("https://api.github.com/repos/utkan759/ai-hand-tracker/releases/latest");
 
-		function refreshUI() {
-		 	   document.querySelectorAll('.current-version').forEach(el => {
- 	    	   el.innerText = appConfig.version;
- 			   });
-		}
+        if (!response.ok) throw new Error("Release bulunamadı.");
+
+        const release = await response.json();
+
+        appConfig.version = release.tag_name;
+
+        const apk = release.assets.find(asset =>
+            asset.name.toLowerCase().endsWith(".apk")
+        );
+
+        if (!apk) throw new Error("Release içinde APK bulunamadı.");
+
+   	     appConfig.url = apk.browser_download_url;
+   	     appConfig.size = (apk.size / 1024 / 1024).toFixed(1) + " MB";
+	
+       	 document.querySelectorAll(".current-version").forEach(el => {
+        	    el.innerText = appConfig.version;
+    	    });
+	
+    	    const btn = document.querySelector("#download button");
+	
+    	    if (btn) {
+    	        btn.innerHTML =
+    	            `📥 .APK Dosyasını İndir (${appConfig.size})`;
+  	      }
+
+	    } catch (err) {
+
+  	      console.error(err);
+
+  	      document.querySelectorAll(".current-version").forEach(el => {
+   	         el.innerText = "Bulunamadı";
+	        });
+
+	    }
+	}
+
+	loadLatestRelease();
+
 		
 		function indirSimulasyon() {
 
